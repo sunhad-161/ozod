@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Редактировать товар</h1>
+
+<form method="POST" class="edit-form">
+  <label>Название:</label>
+  <input type="text" name="name" value="{{ product.name }}" required>
+
+  <label>Цена (₽):</label>
+  <input type="number" name="price" step="0.01" value="{{ product.price }}" required>
+
+  <label>Описание:</label>
+  <textarea name="description">{{ product.description }}</textarea>
+
+  <label>Категория:</label>
+  <select name="category_id" required>
+    {% for cat in categories %}
+      <option value="{{ cat.id }}" {% if cat.id == product.category_id %}selected{% endif %}>
+        {{ cat.name }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <label>Эмодзи (обложка):</label>
+  <input type="text" name="image" maxlength="4" value="{{ product.image }}" placeholder="🎧">
+
+  <div class="buttons">
+    <button type="submit">💾 Сохранить</button>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn">Назад</a>
+  </div>
+</form>
+{% endblock %}

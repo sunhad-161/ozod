@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Панель администратора</h1>
+
+<a href="{{ url_for('admin_add_product') }}" class="btn">Добавить товар</a>
+<a href="{{ url_for('admin_orders') }}" class="btn">Заказы</a>
+
+<table>
+    <tr>
+        <th>Название</th>
+        <th>Цена</th>
+        <th>Категория</th>
+    </tr>
+    {% for p in products %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.price }} ₽</td>
+        <td>{{ p.category.name if p.category else '—' }}</td>
+        <td>
+        <a href="{{ url_for('admin_edit_product', prod_id=p.id) }}">✏️</a>
+        <form method="POST" action="{{ url_for('admin_delete_product', prod_id=p.id) }}" style="display:inline;">
+            <button type="submit" onclick="return confirm('Удалить товар?')">🗑️</button>
+        </form>
+    </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

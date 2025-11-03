@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Заказы</h1>
+
+<a href="{{ url_for('admin_add_product') }}" class="btn">Добавить товар</a>
+<a href="{{ url_for('admin_orders') }}" class="btn">Заказы</a>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Пользователь</th>
+    <th>Сумма</th>
+    <th>Статус</th>
+    <th>Действие</th>
+  </tr>
+  {% for order in orders %}
+  <tr>
+    <td>{{ order.id }}</td>
+    <td>{{ order.user.username if order.user else '—' }}</td>
+    <td>{{ order.total }} ₽</td>
+    <td>{{ order.status }}</td>
+    <td>
+      <form method="POST" action="{{ url_for('admin_update_order', order_id=order.id) }}">
+        <select name="status">
+          <option>Принят</option>
+          <option>В пути</option>
+          <option>Доставлен</option>
+        </select>
+        <button type="submit">Обновить</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

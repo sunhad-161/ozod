@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Ваша корзина</h1>
+
+{% if cart %}
+<table>
+    <tr>
+        <th>Товар</th>
+        <th>Цена</th>
+    </tr>
+    {% for item in cart %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.price }} ₽</td>
+    </tr>
+    {% endfor %}
+</table>
+<h3>Итого: {{ total }} ₽</h3>
+<a href="{{ url_for('checkout') }}" class="btn">Оформить заказ</a>
+{% else %}
+<p>Корзина пуста.</p>
+{% endif %}
+{% endblock %}

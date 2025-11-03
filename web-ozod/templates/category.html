@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Категория: {{ category.name }}</h1>
+
+<div class="products">
+  {% for product in products %}
+  <div class="product-card">
+    <div class="emoji">{{ product.image }}</div>
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.price }} ₽</p>
+    <a href="{{ url_for('product', prod_id=product.id) }}">Подробнее</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

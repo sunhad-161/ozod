@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Добавить товар</h1>
+<form method="POST">
+  <label>Название:</label>
+  <input type="text" name="name" required>
+
+  <label>Цена:</label>
+  <input type="number" name="price" required>
+
+  <label>Описание:</label>
+  <textarea name="description"></textarea>
+
+  <label>Категория:</label>
+  <select name="category_id">
+    {% for cat in categories %}
+    <option value="{{ cat.id }}">{{ cat.name }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Эмодзи:</label>
+  <input type="text" name="image" placeholder="🎧">
+
+  <button type="submit">Добавить</button>
+</form>
+{% endblock %}

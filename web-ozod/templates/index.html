@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Каталог товаров</h1>
+
+<section class="categories">
+    <h2>Категории</h2>
+    <div class="grid cats">
+        {% for category in categories %}
+            <a href="{{ url_for('category', cat_id=category.id) }}">{{ category.name }}</a>
+        {% endfor %}
+    </div>
+  </section>
+
+<div class="products div">
+    {% for product in products %}
+        <div class="product-card">
+            <div class="cover">{{ product.image }}</div>
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.price }} ₽</p>
+            <a href="{{ url_for('product', prod_id=product.id) }}">Подробнее</a>
+            <a href="{{ url_for('add_to_cart', prod_id=product.id) }}">В корзину</a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
